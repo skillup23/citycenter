@@ -18,7 +18,7 @@ function OtherCinema() {
     <Layout title="ДРУГОЕ КИНО">
       <section className="mt-10">
         <div className="container mx-auto">
-          <h2 className="title_main mt-10">ДРУГОЕ КИНО</h2>
+          <h1 className="title_main mt-10">ДРУГОЕ КИНО</h1>
 
           <ul className="grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 px-8 sm:px-0 mt-4">
             {galleryBigCinema.map((item) => (

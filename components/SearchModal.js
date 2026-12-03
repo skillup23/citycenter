@@ -88,19 +88,26 @@ export default function SearchModal({ isOpen, onClose }) {
     };
   }, [isOpen, onClose]);
 
+  // Вспомогательная функция: приводим к нижнему регистру и заменяем «ё» на «е»
+  function normalizeText(str) {
+    return String(str || '')
+      .toLowerCase()
+      .replace(/ё/g, 'е');
+  }
+
   // Мгновенная фильтрация по названию, описанию (брендам внутри), этажу и категории
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = normalizeText(query.trim());
     if (!q) return [];
 
     return butiks
       .map((item) => {
-        const name = (item.name || '').toLowerCase();
-        const desc1 = (item.description1 || '').toLowerCase();
-        const desc2 = (item.description2 || '').toLowerCase();
-        const desc3 = (item.description3 || '').toLowerCase();
-        const floor = (item.floor || '').toLowerCase();
-        const catLabel = getButikCategoryLabel(item).toLowerCase();
+        const name = normalizeText(item.name);
+        const desc1 = normalizeText(item.description1);
+        const desc2 = normalizeText(item.description2);
+        const desc3 = normalizeText(item.description3);
+        const floor = normalizeText(item.floor);
+        const catLabel = normalizeText(getButikCategoryLabel(item));
 
         // Приоритет: сначала совпадения в названии, потом в категории/этаже, потом в описании
         let score = 0;

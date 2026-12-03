@@ -494,8 +494,8 @@ const nextConfig = {
 
       //  ID 52: Bugatti (manClothing)
       {
-        source: '/butiks/man_clothing/52',
-        destination: '/butiks/man_clothing/bugatti',
+        source: '/butiks/men_clothing/52',
+        destination: '/butiks/men_clothing/bugatti',
         permanent: true,
       },
 
