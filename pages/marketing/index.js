@@ -69,7 +69,8 @@ function Marketing() {
   return (
     <Layout
       description="Реклама в ТРК «Сити Центр» в Краснодаре: лайтбоксы, баннеры и медиаэкран для тысяч посетителей ежедневно. Каталог рекламных возможностей."
-      title="Рекламодателям">
+      title="Рекламодателям"
+    >
       <section className="mt-10">
         <div className="lg:container mx-auto px-4 lg:px-0">
           <h1 className="title_main mt-10">Рекламодателям</h1>
@@ -147,19 +148,19 @@ function Marketing() {
                 <li className="flex flex-row w-fill items-center mt-1">
                   <FaPhoneAlt className="text-xl mr-5" />
                   <Link
-                    href="tel:89094441180"
+                    href="tel:89528222296"
                     className="text-lg md:text-xl lg:text-2xl"
                   >
-                    +7 (909) 444-11-80
+                    +7 (952) 822-22-96
                   </Link>
                 </li>
                 <li className="flex flex-row w-fill items-center mt-1">
                   <MdEmail className="text-xl mr-5" />
                   <Link
-                    href="mailto:ostapchenko_o@alpha-am.ru"
+                    href="mailto:shevcova_u@alpha-am.ru"
                     className="text-lg md:text-xl lg:text-2xl"
                   >
-                    ostapchenko_o@alpha-am.ru
+                    shevcova_u@alpha-am.ru
                   </Link>
                 </li>
                 {/* <li className="flex flex-row w-fill items-center mt-1">

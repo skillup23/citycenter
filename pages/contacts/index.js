@@ -10,7 +10,8 @@ function Contacts() {
   return (
     <Layout
       description="Адрес, телефон и часы работы ТРК «Сити Центр» в Краснодаре: ул. Индустриальная, 2, тел. 8 (861) 213-47-00. Как добраться на транспорте."
-      title="Контакты">
+      title="Контакты"
+    >
       <section className="mt-10">
         <div className="lg:container mx-auto">
           <h1 className="title_main mt-10 ml-6 md:ml-0">Контакты</h1>
@@ -88,19 +89,19 @@ function Contacts() {
                 <li className="flex flex-row w-fill items-center mt-1">
                   <FaPhoneAlt className="text-xl mr-5" />
                   <Link
-                    href="tel:89094441180"
+                    href="tel:89528222296"
                     className="text-lg md:text-xl lg:text-2xl"
                   >
-                    +7 (909) 444-11-80
+                    +7 (952) 822-22-96
                   </Link>
                 </li>
                 <li className="flex flex-row w-fill items-center mt-1">
                   <MdEmail className="text-xl mr-5" />
                   <Link
-                    href="mailto:ostapchenko_o@alpha-am.ru"
+                    href="mailto:shevcova_u@alpha-am.ru"
                     className="text-lg md:text-xl lg:text-2xl"
                   >
-                    ostapchenko_o@alpha-am.ru
+                    shevcova_u@alpha-am.ru
                   </Link>
                 </li>
               </ul>
