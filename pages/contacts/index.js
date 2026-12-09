@@ -88,18 +88,13 @@ function Contacts() {
               <ul>
                 <li className="flex flex-row w-fill items-center mt-1">
                   <FaPhoneAlt className="text-xl mr-5" />
-                  <Link
-                    href="tel:89528222296"
-                    className="text-lg md:text-xl lg:text-2xl"
-                  >
-                    +7 (952) 822-22-96
-                  </Link>
+                  <Link href="tel:89528222296">+7 (952) 822-22-96</Link>
                 </li>
                 <li className="flex flex-row w-fill items-center mt-1">
                   <MdEmail className="text-xl mr-5" />
                   <Link
                     href="mailto:shevcova_u@alpha-am.ru"
-                    className="text-lg md:text-xl lg:text-2xl"
+                    className="text-lg md:text-xl"
                   >
                     shevcova_u@alpha-am.ru
                   </Link>

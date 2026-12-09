@@ -993,11 +993,16 @@ export const butiks = [
         alt: 'Perekrestok',
       },
     ],
-    description1: ' ',
+    description1:
+      '«Перекрёсток» — супермаркет для тех, кто ценит время и качество.',
+    description2:
+      'Это пространство, где привычные покупки превращаются в приятный опыт. В ассортименте — более 15 000 товаров, с особым фокусом на свежие продукты: молочную и мясную гастрономию, хлебобулочные изделия, фрукты и овощи . Гордость сети — собственное производство готовой еды и выпечки, а также широкая линейка товаров для здорового питания «Зелёная линия».',
+    description3:
+      'Здесь вы найдёте всё необходимое для завтрака, обеда и ужина, а также сможете быстро перекусить в уютном кафе Select. «Перекрёсток» — это более 1000 магазинов по всей России, которые ежедневно делают жизнь своих покупателей немного проще и вкуснее.',
     floor: '1 этаж',
     tel: '',
     telUrl: '',
-    site: '',
+    site: 'https://www.perekrestok.ru/',
   },
   {
     id: 27,
@@ -2000,6 +2005,31 @@ export const butiks = [
     telUrl: '89676639995',
     instagram: '',
     site: 'https://marcandre.com/',
+  },
+  {
+    id: 54,
+    category: 'womenClothing',
+    url: 'concept-store-pop-up',
+    slug: 'concept-store-pop-up',
+    name: 'Concept Store Pop Up',
+    logo: '/butiks/womenClothing/conceptStorePopUp/logo.png',
+    image: [
+      {
+        id: 1,
+        src: '/butiks/womenClothing/conceptStorePopUp/logo.png',
+        alt: 'Concept Store Pop Up',
+      },
+    ],
+    description1:
+      'В аутлете «CONCEPT STORE Pop up» представлены коллекции BOSS, OLYMP, RIANI, JOOP!, LUISA SPAGNOLI и LUISA CERANO — брендов с безупречным кроем и европейской элегантностью.',
+    description2:
+      'Скидки от 50% до 80% делают стиль по-настоящему доступным. Ждём Вас за своим идеальным образом.',
+    description3: ' ',
+    floor: '2 этаж',
+    tel: '+7 918 151 23 23',
+    telUrl: '89181512323',
+    instagram: '',
+    site: '',
   },
   // {
   //   id: id++,
