@@ -36,9 +36,19 @@ import news204 from '@/public/news/204.jpg';
 import news204_1 from '@/public/news/204-1.jpg';
 import news205 from '@/public/news/205.jpg';
 import news206 from '@/public/news/206.jpg';
+import news207 from '@/public/news/207.jpg';
 // import news77 from '@/public/services/ChistoBlisto/logo.jpg';
 
 const arrayNews = [
+  {
+    id: id++,
+    img1: news207,
+    text: [
+      'Скидки в MARC CAIN ✨',
+      'Больше покупок — больше скидка! Самое время присмотреть стильные обновки и собрать образ, который будет радовать каждый день 😍',
+    ],
+    link: '/news#new1',
+  },
   {
     id: id++,
     img1: news206,
@@ -64,7 +74,7 @@ const arrayNews = [
       'Организатор: NEXT TOP MODELS',
       'Dress code: Black Tie',
     ],
-    link: '/news#new1',
+    link: '/news#new2',
     url: 'https://b24-ouqer6.bitrix24site.ru/crm_form_zzn8f/',
     urltext: 'Регистрация на мероприятие доступна по ссылке',
   },
@@ -76,7 +86,7 @@ const arrayNews = [
       '10 декабря в 19:00 приглашаем на лирическую фантазию о мире классического танца — балет Джона Ноймайера «Щелкунчик» (6+) в исполнении Гамбургского оперного театра 🇩🇪',
       'Под музыку Петра Чайковского оживает история, полная красоты, волшебства и изящной хореографии. В главных партиях — Оливия Беттеридж, Алессандро Фрола, Александр Труш и Ида Преториус.',
     ],
-    link: '/news#new2',
+    link: '/news#new3',
     url: 'https://kinomonitor.ru/',
     urltext: '🎟 Билеты уже в продаже на kinomonitor.ru',
   },
@@ -97,7 +107,7 @@ const arrayNews = [
       'Фильм рассказывает историю братьев Мазерати и путь от небольшой мастерской в Болонье к созданию легендарного спортивного автомобиля. На пути к мечте их ждут трудности, соперничество и борьба за своё дело.',
       'Адреналин — с первого звука мотора и до последнего трека 😍',
     ],
-    link: '/news#new3',
+    link: '/news#new4',
     url: 'https://kinomonitor.ru/',
     urltext: '🎟 Билеты уже в продаже на kinomonitor.ru',
   },
@@ -110,7 +120,6 @@ const arrayNews = [
       'Успейте обновить гардероб по приятным ценам — предложение действует всего три дня! ',
       '📍 2 этаж, ТРК «СИТИ ЦЕНТР»',
     ],
-    link: '/news#new4',
   },
   {
     id: id++,
