@@ -13,6 +13,7 @@ import { GrFormClose } from 'react-icons/gr';
 import { MdArrowRight } from 'react-icons/md';
 import { SlSocialVkontakte } from 'react-icons/sl';
 import SearchModal from './SearchModal';
+import { reachGoal } from '@/utils/metrika';
 
 function Header() {
   const [isMenuOpen, setMenuOpen] = useState(false);
@@ -129,6 +130,8 @@ function Header() {
             href="https://kinomonitor.ru/vip/afisha"
             className="hidden lg:flex h-full items-center justify-center"
             target={'_blank'}
+            rel="noopener noreferrer"
+            onClick={() => reachGoal('cc_cinema_schedule_click')}
           >
             <Image
               src={logoMonitor2}
@@ -192,6 +195,8 @@ function Header() {
               href="https://kinomonitor.ru/vip/afisha"
               className="mt-1 ml-4 flex items-start"
               target={'_blank'}
+              rel="noopener noreferrer"
+              onClick={() => reachGoal('cc_cinema_schedule_click')}
             >
               <Image
                 src={logoMonitor2m}

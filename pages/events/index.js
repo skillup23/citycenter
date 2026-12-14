@@ -12,6 +12,7 @@ import event2 from '@/public/events_img/69458247.jpg';
 import event3 from '@/public/events_img/event_prev3.jpg';
 import { BsFillHexagonFill } from 'react-icons/bs';
 import { sliderCenter } from '@/public/data/data';
+import { reachGoal } from '@/utils/metrika';
 
 function Events() {
   return (
@@ -100,6 +101,8 @@ function Events() {
                   href="https://kinomonitor.ru/"
                   target="_blank"
                   className="text-xl sm:text-2xl"
+                  rel="noopener noreferrer"
+                  onClick={() => reachGoal('cc_cinema_schedule_click')}
                 >
                   KINOMONITOR.RU
                 </Link>

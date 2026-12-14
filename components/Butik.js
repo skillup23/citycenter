@@ -8,6 +8,7 @@ import { BiFoodMenu } from 'react-icons/bi';
 import { FiExternalLink } from 'react-icons/fi';
 // import { BsInstagram } from 'react-icons/bs';
 import Layout from './Layout';
+import { reachGoal } from '@/utils/metrika';
 
 function Butik(butik) {
   const videoRef = useRef(null);
@@ -136,7 +137,7 @@ function Butik(butik) {
                 <div className="flex flex-row w-full items-center mt-2">
                   <FaPhoneAlt className="text-xl sm:text-2xl mr-5 shrink-0" />
                   <a
-                    href={`tel:${telUrl}`}
+                    href={`tel:${telUrl.replace(/[^\d+]/g, '')}`}
                     className="text-xl sm:text-2xl hover:underline"
                   >
                     {tel}
@@ -166,6 +167,11 @@ function Butik(butik) {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-xl sm:text-2xl hover:underline break-all"
+                    onClick={() => {
+                      if (normalizedSite.includes('kinomonitor.ru')) {
+                        reachGoal('cc_cinema_schedule_click');
+                      }
+                    }}
                   >
                     {displayText}
                   </a>

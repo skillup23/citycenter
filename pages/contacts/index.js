@@ -1,4 +1,5 @@
 import Layout from '@/components/Layout';
+import { reachGoal } from '@/utils/metrika';
 import Link from 'next/link';
 import { FaBus, FaPhoneAlt, FaTelegramPlane } from 'react-icons/fa';
 import { HiLocationMarker } from 'react-icons/hi';
@@ -24,9 +25,15 @@ function Contacts() {
               <ul>
                 <li className="flex flex-row w-fill items-center mt-1">
                   <HiLocationMarker className="text-xl mr-5" />
-                  <h4 className="text-lg md:text-xl">
+                  <Link
+                    href="https://yandex.ru/maps/-/CXToqU54"
+                    className="text-lg md:text-xl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => reachGoal('cc_route_click')}
+                  >
                     350007, Г. КРАСНОДАР, УЛ. ИНДУСТРИАЛЬНАЯ, 2
-                  </h4>
+                  </Link>
                 </li>
                 <li className="flex flex-row w-fill items-center mt-1">
                   <FaPhoneAlt className="text-xl mr-5" />
@@ -88,7 +95,9 @@ function Contacts() {
               <ul>
                 <li className="flex flex-row w-fill items-center mt-1">
                   <FaPhoneAlt className="text-xl mr-5" />
-                  <Link href="tel:89528222296">+7 (952) 822-22-96</Link>
+                  <Link href="tel:89528222296" className="text-lg md:text-xl">
+                    +7 (952) 822-22-96
+                  </Link>
                 </li>
                 <li className="flex flex-row w-fill items-center mt-1">
                   <MdEmail className="text-xl mr-5" />

@@ -17,6 +17,7 @@ import { FaBus, FaPhoneAlt } from 'react-icons/fa';
 import { HiLocationMarker } from 'react-icons/hi';
 import { MdEmail } from 'react-icons/md';
 import { RiTimeFill } from 'react-icons/ri';
+import { reachGoal } from '@/utils/metrika';
 
 export default function Home() {
   return (
@@ -95,6 +96,8 @@ export default function Home() {
                   href="https://kinomonitor.ru/cinemas/111/seances"
                   className="block relative w-full overflow-hidden aspect-[3/5]"
                   target={'_blank'}
+                  rel="noopener noreferrer"
+                  onClick={() => reachGoal('cc_cinema_schedule_click')}
                 >
                   <Image
                     src={img}
@@ -197,7 +200,6 @@ export default function Home() {
         </div>
       </section>
 
-
       {/*                      КОНТАКТЫ                        */}
 
       <section className="mt-12 sm:mt-20">
@@ -207,9 +209,15 @@ export default function Home() {
             <div className="flex flex-col w-fill md:w-1/3 pl-3 justify-between gap-5">
               <div className="flex flex-row w-fill items-center">
                 <HiLocationMarker className="text-lg md:text-xl mr-5" />
-                <h4 className="text-lg md:text-xl">
+                <Link
+                  href="https://yandex.ru/maps/-/CXToqU54"
+                  className="text-lg md:text-xl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => reachGoal('cc_route_click')}
+                >
                   Г. КРАСНОДАР, УЛ. ИНДУСТРИАЛЬНАЯ, 2
-                </h4>
+                </Link>
               </div>
               <div className="flex flex-row w-fill items-center">
                 <FaPhoneAlt className="text-lg md:text-xl mr-5" />
