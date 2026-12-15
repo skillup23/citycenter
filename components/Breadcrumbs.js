@@ -22,7 +22,7 @@ const STATIC_ROUTES = {
   parking: { label: 'Парковка', href: '/parking' },
   rent: { label: 'Арендаторам', href: '/rent' },
   restoran: { label: 'Рестораны и кафе', href: '/restoran' },
-  scenarios: { label: 'Сценарии', href: '/scenarios' },
+  // scenarios: { label: 'Сценарии', href: '/scenarios' },
   services: { label: 'Сервисы', href: '/services' },
   showroom: { label: 'Шоурум', href: '/showroom' },
 };
