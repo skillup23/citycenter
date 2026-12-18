@@ -10,19 +10,18 @@ export const getServerSideProps = async (context) => {
   const data =
     allButiks.find(
       (b) =>
-        b.slug === param || b.url === param || String(b.id) === String(param),
+        b.category?.includes('kafeAndRestoran') &&
+        (b.slug === param || b.url === param || String(b.id) === String(param)),
     ) ?? null;
 
   if (!data) {
     return { notFound: true };
   }
 
-  // Если пользователь зашел по старому id (/butiks/women_clothing/2),
-  // делаем мгновенный серверный 301-редирект на /butiks/women_clothing/twinset-milano
   if (String(data.id) === String(param) && data.slug) {
     return {
       redirect: {
-        destination: `/butiks/women_clothing/${data.slug}`,
+        destination: `/butiks/kafe/${data.slug}`,
         permanent: true, // 301 редирект для поисковиков
       },
     };

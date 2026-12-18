@@ -457,7 +457,7 @@ const shopList = [
   {
     id: 9,
     title: 'Подарки и книги',
-    link: '/butiks/gifts_and_books',
+    link: '/butiks/gifts',
     url: 'bg-[url("../public/site_img/shops/9.jpg")]',
   },
   {
@@ -956,7 +956,7 @@ const logosData = [
   {
     id: 6,
     name: 'ConceptStore',
-    url: '/butiks/women_clothing/koncept-men',
+    url: '/butiks/men_clothing/koncept-men',
     image: '/butiks/womenClothing/ConceptStore/logo3.png',
     alt: 'ConceptStore Logo',
   },

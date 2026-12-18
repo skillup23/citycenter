@@ -17,12 +17,10 @@ export const getServerSideProps = async (context) => {
     return { notFound: true };
   }
 
-  // Если пользователь зашел по старому id (/butiks/women_clothing/2),
-  // делаем мгновенный серверный 301-редирект на /butiks/women_clothing/twinset-milano
   if (String(data.id) === String(param) && data.slug) {
     return {
       redirect: {
-        destination: `/butiks/women_clothing/${data.slug}`,
+        destination: `/butiks/men_clothing/${data.slug}`,
         permanent: true, // 301 редирект для поисковиков
       },
     };

@@ -26,16 +26,12 @@ export const getServerSideProps = async () => {
 
 const FlowersAndGifts = ({ butiks }) => {
   return (
-    <Layout title="ПОДАРКИ И КНИГИ">
+    <Layout title="ПОДАРКИ">
       <section className="mt-10 relative overflow-hidden min-h-[60vh]">
         <div className="lg:container mx-auto">
-          <h1 className="title_main mt-10">ПОДАРКИ И КНИГИ</h1>
+          <h1 className="title_main mt-10">ПОДАРКИ</h1>
           {/* Передаем данные бутиков и категорию для фильтра в компонент */}
-          <ListButiks
-            butiks={butiks}
-            category={'giftsAndBook'}
-            butiksUrl={'gifts_and_books'}
-          />
+          <ListButiks butiks={butiks} category={'gifts'} butiksUrl={'gifts'} />
         </div>
       </section>
     </Layout>

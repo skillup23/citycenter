@@ -304,6 +304,11 @@ const nextConfig = {
         destination: '/services/igratoriya',
         permanent: true,
       },
+      {
+        source: '/butiks/game/25',
+        destination: '/services/igratoriya',
+        permanent: true,
+      },
 
       // ID 26: Перекресток (services)
       {
@@ -414,6 +419,11 @@ const nextConfig = {
         destination: '/butiks/children/deti-v-city',
         permanent: true,
       },
+      {
+        source: '/butiks/women_clothing/deti-v-city',
+        destination: '/butiks/children/deti-v-city',
+        permanent: true,
+      },
 
       // ID 41: Оптрика (glasses)
       {
@@ -446,7 +456,12 @@ const nextConfig = {
       // ID 45: ZOTTY (clocks)
       {
         source: '/butiks/men_clothing/45',
-        destination: '/butiks/men_clothing/zotty',
+        destination: '/butiks/clocks/zotty',
+        permanent: true,
+      },
+      {
+        source: '/butiks/women_clothing/zotty',
+        destination: '/butiks/clocks/zotty',
         permanent: true,
       },
 
@@ -503,6 +518,13 @@ const nextConfig = {
       {
         source: '/butiks/women_clothing/53',
         destination: '/butiks/women_clothing/marc-andre',
+        permanent: true,
+      },
+
+      //  /restoran → /butiks/kafe
+      {
+        source: '/restoran',
+        destination: '/butiks/kafe',
         permanent: true,
       },
     ];

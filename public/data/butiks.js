@@ -9,7 +9,7 @@ export const butiks = [
   //Обувь и сумки     shoesAndBags
   //Косметика         cosmetics
   //Интерьер          interior
-  //Подарки и книги   giftsAndBook
+  //Подарки и книги   gifts
   //Очки и аксесс     glasses
   //Рестораны и кафе  kafeAndRestoran
   //Развлечения       gameCategory
@@ -529,7 +529,7 @@ export const butiks = [
   },
   {
     id: 14,
-    category: 'clocks giftsAndBook',
+    category: 'clocks gifts',
     url: 'time-gallery',
     slug: 'time-gallery',
     name: 'Галерея Времени',
@@ -578,7 +578,7 @@ export const butiks = [
   },
   {
     id: 15,
-    category: 'clocks giftsAndBook',
+    category: 'clocks gifts',
     url: 'gmt',
     slug: 'gmt',
     name: 'GMT',
@@ -622,7 +622,7 @@ export const butiks = [
   },
   {
     id: 16,
-    category: 'giftsAndBook',
+    category: 'gifts',
     url: 'branche',
     slug: 'branche',
     name: 'Branche',
@@ -783,7 +783,7 @@ export const butiks = [
   },
   {
     id: 20,
-    category: 'interior giftsAndBook',
+    category: 'interior gifts',
     url: 'renesans',
     slug: 'renesans',
     name: 'Ренессанс',
@@ -847,7 +847,7 @@ export const butiks = [
   },
   {
     id: 22,
-    category: 'interior giftsAndBook',
+    category: 'interior gifts',
     url: 'luxury-living',
     slug: 'luxury-living',
     name: 'Luxury Living',
@@ -884,20 +884,20 @@ export const butiks = [
   },
   {
     id: 23,
-    category: 'giftsAndBook kafeAndRestoran',
+    category: 'gifts kafeAndRestoran',
     url: 'french-kiss',
     slug: 'french-kiss',
     name: 'French Kiss',
-    logo: '/butiks/giftsAndBook/FrenchKiss/logo.png',
+    logo: '/butiks/gifts/FrenchKiss/logo.png',
     image: [
       {
         id: 1,
-        src: '/butiks/giftsAndBook/FrenchKiss/3.jpg',
+        src: '/butiks/gifts/FrenchKiss/3.jpg',
         alt: 'FrenchKiss',
       },
       {
         id: 2,
-        src: '/butiks/giftsAndBook/FrenchKiss/2.jpg',
+        src: '/butiks/gifts/FrenchKiss/2.jpg',
         alt: 'FrenchKiss',
       },
     ],
@@ -1068,14 +1068,19 @@ export const butiks = [
     image: [
       {
         id: 1,
-        src: '/services/Repassaj/2.jpg',
+        src: '/services/Repassaj/3.jpg',
         alt: 'Repassaj',
       },
     ],
-    description1: 'Ремонт часов',
+    description1:
+      'Репассаж - Сервис по ремонту премиальных часов. KRD watch - продажа часов премиальных марок из личных коллекций.',
+    description2:
+      'Ремонт и обслуживание швейцарских часов — профессиональный сервис для тех, кто хочет продлить жизнь любимым часам.',
+    description3:
+      'Комиссия и продажа часов из личных коллекций — возможность купить часы премиальных брендов по справедливой цене или выгодно продать свои. Оба проекта уже были представлены в нашем торговом центре, но в другой его части, и успели заслужить множество положительных отзывов о качестве работы. Теперь они объединили усилия, чтобы предложить владельцам и покупателям швейцарских часов ещё более широкий комплекс услуг — от обслуживания до выгодной сделки.',
     floor: '1 этаж',
-    tel: '',
-    telUrl: '',
+    tel: '+7 918 678 33 66',
+    telUrl: '89186783366',
     site: '',
   },
   {
@@ -1118,7 +1123,7 @@ export const butiks = [
   },
   {
     id: 31,
-    category: 'glasses giftsAndBook',
+    category: 'glasses gifts',
     url: 're-premium',
     slug: 're-premium',
     name: 'Re:Premium',
@@ -2195,7 +2200,7 @@ export const butiks = [
   // },
   // {
   //   id: id++,
-  //   category: "glasses giftsAndBook",
+  //   category: "glasses gifts",
   //   url: "IqMac",
   //   logo: "/butiks/glasses/IqMac/logo.png",
   //   image: [
@@ -2981,7 +2986,7 @@ export const butiks = [
   // },
   // {
   //   id: 64,
-  //   category: 'giftsAndBook',
+  //   category: 'gifts',
   //   url: 'BookLab',
   //   logo: '/butiks/children/BookLab/logo.png',
   //   image: [
@@ -3007,7 +3012,7 @@ export const butiks = [
   // },
   // {
   //   id: id++,
-  //   category: 'giftsAndBook',
+  //   category: 'gifts',
   //   url: 'BookLab',
   //   logo: '/butiks/children/BookLab/logo.png',
   //   image: [
@@ -3216,33 +3221,33 @@ export const butiks = [
   // },
   // {
   //   id: 61,
-  //   category: 'giftsAndBook',
+  //   category: 'gifts',
   //   url: 'Шипы и Розы',
-  //   logo: '/butiks/giftsAndBook/ThornsAndRoses/logo.png',
+  //   logo: '/butiks/gifts/ThornsAndRoses/logo.png',
   //   image: [
   //     {
   //       id: 1,
-  //       src: '/butiks/giftsAndBook/ThornsAndRoses/1.jpg',
+  //       src: '/butiks/gifts/ThornsAndRoses/1.jpg',
   //       alt: 'ThornsAndRoses',
   //     },
   //     {
   //       id: 2,
-  //       src: '/butiks/giftsAndBook/ThornsAndRoses/2.jpg',
+  //       src: '/butiks/gifts/ThornsAndRoses/2.jpg',
   //       alt: 'ThornsAndRoses',
   //     },
   //     {
   //       id: 3,
-  //       src: '/butiks/giftsAndBook/ThornsAndRoses/3.jpg',
+  //       src: '/butiks/gifts/ThornsAndRoses/3.jpg',
   //       alt: 'ThornsAndRoses',
   //     },
   //     {
   //       id: 4,
-  //       src: '/butiks/giftsAndBook/ThornsAndRoses/4.jpg',
+  //       src: '/butiks/gifts/ThornsAndRoses/4.jpg',
   //       alt: 'ThornsAndRoses',
   //     },
   //     {
   //       id: 5,
-  //       src: '/butiks/giftsAndBook/ThornsAndRoses/5.jpg',
+  //       src: '/butiks/gifts/ThornsAndRoses/5.jpg',
   //       alt: 'ThornsAndRoses',
   //       instagram: 'shipirozi',
   //     },
@@ -3423,7 +3428,7 @@ export const butiks = [
   // },
   // {
   //   id: 20,
-  //   category: 'children gameCategory giftsAndBook',
+  //   category: 'children gameCategory gifts',
   //   url: 'BookLab',
   //   logo: '/butiks/children/BookLab/logo.png',
   //   image: [
@@ -3583,7 +3588,7 @@ export const butiks = [
   // },
   // {
   //   id: id++,
-  //   category: "clocks interior giftsAndBook",
+  //   category: "clocks interior gifts",
   //   url: "DecorBurgua",
   //   logo: "/butiks/clocks/DecorBurgua/logo.png",
   //   image: [
