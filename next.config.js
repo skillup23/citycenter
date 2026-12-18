@@ -424,6 +424,11 @@ const nextConfig = {
         destination: '/butiks/children/deti-v-city',
         permanent: true,
       },
+      {
+        source: '/butiks/game/40',
+        destination: '/butiks/children/deti-v-city',
+        permanent: true,
+      },
 
       // ID 41: Оптрика (glasses)
       {
