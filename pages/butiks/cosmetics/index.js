@@ -34,7 +34,6 @@ const Cosmetics = ({ butiks }) => {
           <ListButiks
             butiks={butiks}
             category={'cosmetics'}
-            butiksUrl={'cosmetics'}
           />
         </div>
       </section>

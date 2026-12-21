@@ -37,7 +37,6 @@ const Perfumery = ({ butiks }) => {
           <ListButiks
             butiks={butiks}
             category={'kafeAndRestoran'}
-            butiksUrl={'kafe'}
           >
             {/* <ImageLink
               href="https://frenchkiss.ru/stores/"

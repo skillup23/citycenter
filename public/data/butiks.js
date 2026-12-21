@@ -885,6 +885,7 @@ export const butiks = [
   {
     id: 23,
     category: 'gifts kafeAndRestoran',
+    primaryCategory: 'kafeAndRestoran',
     url: 'french-kiss',
     slug: 'french-kiss',
     name: 'French Kiss',

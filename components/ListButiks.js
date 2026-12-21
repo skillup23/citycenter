@@ -1,20 +1,21 @@
+import { categories, getButikHref } from '@/utils/butik-routes';
 // components/ListButiks.js
 import ImageLink from '@/components/ImageLink';
 import Image from 'next/image';
 import text from '../public/butiks/Бренды.png';
 
-const ListButiks = ({ butiks, category, butiksUrl, noBrend, children }) => {
+const ListButiks = ({ butiks, category, noBrend, children }) => {
   return (
     <div className="grid grid-cols-2 md:grid-cols-3 gap-y-12 justify-between items-center justify-items-center lg:justify-items-start my-12 md:my-24 mx-5 lg:mr-32 lg:ml-5">
       {butiks &&
         butiks
-          .filter((item) => item.category.includes(`${category}`))
-          .map(({ id, logo, slug, url, name }) => (
+          .filter((item) => categories(item).includes(category))
+          .map((item) => (
             <ImageLink
-              key={id}
-              href={`/butiks/${butiksUrl}/${slug || url || id}`}
-              src={logo}
-              alt={name || slug || url}
+              key={item.id}
+              href={getButikHref(item)}
+              src={item.logo}
+              alt={item.name || item.slug || item.url}
             />
           ))}
       {!noBrend && (
