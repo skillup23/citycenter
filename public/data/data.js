@@ -456,7 +456,7 @@ const shopList = [
   },
   {
     id: 9,
-    title: 'Подарки и книги',
+    title: 'Подарки',
     link: '/butiks/gifts',
     url: 'bg-[url("../public/site_img/shops/9.jpg")]',
   },

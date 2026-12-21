@@ -199,7 +199,12 @@ const nextConfig = {
       },
       {
         source: '/butiks/gifts_and_books/14',
-        destination: '/butiks/gifts_and_books/time-gallery',
+        destination: '/butiks/gifts/time-gallery',
+        permanent: true,
+      },
+      {
+        source: '/butiks/gifts_and_books/time-gallery',
+        destination: '/butiks/gifts/time-gallery',
         permanent: true,
       },
 
@@ -211,14 +216,24 @@ const nextConfig = {
       },
       {
         source: '/butiks/gifts_and_books/15',
-        destination: '/butiks/gifts_and_books/gmt',
+        destination: '/butiks/gifts/gmt',
+        permanent: true,
+      },
+      {
+        source: '/butiks/gifts_and_books/gmt',
+        destination: '/butiks/gifts/gmt',
         permanent: true,
       },
 
       // ID 16: Branche (giftsAndBook)
       {
         source: '/butiks/gifts_and_books/16',
-        destination: '/butiks/gifts_and_books/branche',
+        destination: '/butiks/gifts/branche',
+        permanent: true,
+      },
+      {
+        source: '/butiks/gifts_and_books/branche',
+        destination: '/butiks/gifts/branche',
         permanent: true,
       },
 
@@ -251,7 +266,12 @@ const nextConfig = {
       },
       {
         source: '/butiks/gifts_and_books/20',
-        destination: '/butiks/gifts_and_books/renesans',
+        destination: '/butiks/gifts/renesans',
+        permanent: true,
+      },
+      {
+        source: '/butiks/gifts_and_books/renesans',
+        destination: '/butiks/gifts/renesans',
         permanent: true,
       },
 
@@ -270,7 +290,12 @@ const nextConfig = {
       },
       {
         source: '/butiks/gifts_and_books/22',
-        destination: '/butiks/gifts_and_books/luxury-living',
+        destination: '/butiks/gifts/luxury-living',
+        permanent: true,
+      },
+      {
+        source: '/butiks/gifts_and_books/luxury-living',
+        destination: '/butiks/gifts/luxury-living',
         permanent: true,
       },
 
@@ -282,7 +307,12 @@ const nextConfig = {
       },
       {
         source: '/butiks/gifts_and_books/23',
-        destination: '/butiks/gifts_and_books/french-kiss',
+        destination: '/butiks/gifts/french-kiss',
+        permanent: true,
+      },
+      {
+        source: '/butiks/gifts_and_books/french-kiss',
+        destination: '/butiks/gifts/french-kiss',
         permanent: true,
       },
 
@@ -353,7 +383,12 @@ const nextConfig = {
       },
       {
         source: '/butiks/gifts_and_books/31',
-        destination: '/butiks/gifts_and_books/re-premium',
+        destination: '/butiks/gifts/re-premium',
+        permanent: true,
+      },
+      {
+        source: '/butiks/gifts_and_books/re-premium',
+        destination: '/butiks/gifts/re-premium',
         permanent: true,
       },
 
