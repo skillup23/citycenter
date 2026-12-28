@@ -1,3 +1,4 @@
+import Projects from '@/components/Projects';
 // import ImageLink from '@/components/ImageLink';
 import Layout from '@/components/Layout';
 import MarqueeLogos from '@/components/MarqueeLogos';
@@ -80,6 +81,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Projects preview />
 
       {/*                      АНОНСЫ КИНО                         */}
 

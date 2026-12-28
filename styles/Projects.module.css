@@ -1,0 +1,60 @@
+.wrap,.intro,.story {
+  width: min(94%, 1260px);
+  margin: 3rem auto;
+  font: 18px/1.55 Arial, sans-serif;
+}
+.story { background: #f7f1e8; color: #281c19; }
+.cover,.step {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+.cover { background: #661824; color: #fff5e7; }
+.photo { position: relative; align-self: stretch; min-height: 360px; overflow: hidden; }
+.photo img,.step img { object-fit: cover; }
+.photo img { transition: transform .45s; }
+a.cover:hover img { transform: scale(1.035); }
+.copy { padding: clamp(24px, 4vw, 68px); }
+.copy h1,.copy h2,.step h2,.intro h1 {
+  font: normal clamp(38px, 4.5vw, 70px)/1.07 Georgia, serif;
+  letter-spacing: -.035em;
+  margin-bottom: 20px;
+  text-wrap: balance;
+}
+.intro p,.lead { max-width: 760px; }
+.label,.all,.links {
+  display: block;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  margin-bottom: 20px;
+}
+.all { display: inline-block; }
+.action { display: inline-block; padding-bottom: 3px; margin-top: 24px; border-bottom: 1px solid; }
+.lead {
+  width: 86%;
+  margin: auto;
+  padding: 6% 0;
+  text-align: center;
+}
+.lead p { font: 26px/1.4 Georgia, serif; }
+.step,.links { margin: 0 6%; padding: 5% 0; border-top: 1px solid #c8b7aa; gap: 7%; }
+.step img { width: 100%; aspect-ratio: 4 / 3; }
+.step:nth-of-type(even) img { order: -1; }
+.step h2 { font-size: clamp(34px, 3.6vw, 56px); }
+.step p + p { margin-top: 1em; }
+.step p a,.links a:hover,.all:hover { text-decoration: underline; text-underline-offset: 4px; }
+.step a,.lead a,.links,.step .label { color: #78172a; }
+.step a:hover,.lead a:hover { color: #ad3040; }
+.links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
+@media (max-width: 720px) {
+  .wrap,.story,.intro { margin: 24px auto; font-size: 16px; }
+  .cover,.step { grid-template-columns: 1fr; gap: 0; }
+  .photo { min-height: 0; aspect-ratio: 16 / 10; }
+  .copy h1,.intro h1 { font-size: clamp(29px, 8.6vw, 42px); }
+  .step,.lead,.links { padding: 32px 0; }
+  .step img { margin-top: 24px; }
+  .step:nth-of-type(even) img { order: 0; }
+  .lead p { font-size: 22px; }
+  .label,.links,.all { font-size: 11px; }
+}

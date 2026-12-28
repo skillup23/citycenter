@@ -88,7 +88,7 @@ function Layout({ children, title, description, image, isHome = false }) {
       {!isHome && <Breadcrumbs currentTitle={title} />}
       <main className="flex-auto">{children}</main>
       <Footer />
-      <ButtonRight />
+      <ButtonRight inline={path === '/projects' || path.startsWith('/projects/')} />
       <CookieBanner />
     </div>
   );
