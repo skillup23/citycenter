@@ -1,3 +1,4 @@
+import { categories, getButikHref } from '@/utils/butik-routes';
 // import React, { useEffect, useState } from 'react';
 import Layout from '@/components/Layout';
 import ImageLink from '@/components/ImageLink';
@@ -38,14 +39,14 @@ const Services = ({ butiks }) => {
           <div className="grid grid-cols-2 md:grid-cols-3 gap-y-12 justify-between items-center justify-items-center lg:justify-items-start my-12 md:my-24 mx-5 lg:mr-32 lg:ml-5">
             {butiks &&
               butiks
-                .filter((item) => item.category.includes(`services`)) //*фильтруем по категории для отображения нужных на странице
-                .map(({ id, logo, slug, url, name }) => (
+                .filter((item) => categories(item).includes('services')) //*фильтруем по категории для отображения нужных на странице
+                .map((item) => (
                   <ImageLink
-                    key={id}
-                    href={`/services/${slug || url || id}`}
-                    src={logo}
+                    key={item.id}
+                    href={getButikHref(item)}
+                    src={item.logo}
                     // width={20}
-                    alt={name || slug || url}
+                    alt={item.name || item.slug || item.url}
                   />
                 ))}
           </div>

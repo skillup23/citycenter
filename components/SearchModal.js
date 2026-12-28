@@ -4,22 +4,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FiSearch, FiX } from 'react-icons/fi';
 
-// Словарь соответствия category из butiks.js -> путь в pages/
-const CATEGORY_ROUTES = {
-  womenClothing: '/butiks/women_clothing',
-  manClothing: '/butiks/men_clothing',
-  children: '/butiks/children',
-  underwear: '/butiks/underwear',
-  clocks: '/butiks/clocks',
-  shoesAndBags: '/butiks/shoes_and_bags',
-  cosmetics: '/butiks/cosmetics',
-  interior: '/butiks/interior',
-  giftsAndBook: '/butiks/gifts_and_books',
-  glasses: '/butiks/glasses',
-  kafeAndRestoran: '/butiks/kafe',
-  gameCategory: '/butiks/game',
-  services: '/services',
-};
+import { categories, getButikHref } from '@/utils/butik-routes';
 
 // Человекочитаемые названия категорий для бейджей в выдаче
 const CATEGORY_LABELS = {
@@ -31,7 +16,7 @@ const CATEGORY_LABELS = {
   shoesAndBags: 'Обувь и сумки',
   cosmetics: 'Косметика и парфюмерия',
   interior: 'Интерьер',
-  giftsAndBook: 'Подарки и аксессуары',
+  gifts: 'Подарки',
   glasses: 'Оптика и электроника',
   kafeAndRestoran: 'Рестораны и кафе',
   gameCategory: 'Развлечения',
@@ -50,16 +35,8 @@ const QUICK_TAGS = [
   '3 этаж',
 ];
 
-function getButikHref(item) {
-  const firstCat = (item.category || '').trim().split(/\s+/)[0];
-  const basePath = CATEGORY_ROUTES[firstCat] || '/butiks';
-  const slug = item.slug || item.url;
-  return `${basePath}/${slug}`;
-}
-
 function getButikCategoryLabel(item) {
-  const firstCat = (item.category || '').trim().split(/\s+/)[0];
-  return CATEGORY_LABELS[firstCat] || '';
+  return categories(item).map(category => CATEGORY_LABELS[category]).filter(Boolean).join(', ');
 }
 
 export default function SearchModal({ isOpen, onClose }) {

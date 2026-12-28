@@ -31,7 +31,7 @@ const FlowersAndGifts = ({ butiks }) => {
         <div className="lg:container mx-auto">
           <h1 className="title_main mt-10">ПОДАРКИ</h1>
           {/* Передаем данные бутиков и категорию для фильтра в компонент */}
-          <ListButiks butiks={butiks} category={'gifts'} butiksUrl={'gifts'} />
+          <ListButiks butiks={butiks} category={'gifts'} />
         </div>
       </section>
     </Layout>

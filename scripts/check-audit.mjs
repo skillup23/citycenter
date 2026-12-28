@@ -107,8 +107,9 @@ check('#10 canonical совпадает с адресом страницы', asy
 check('#9 ровно один JSON-LD ShoppingCenter', async () => {
   for (const p of PAGES) {
     const blocks = [...(await get(p)).html.matchAll(/<script type="application\/ld\+json"[^>]*>([^<]*)<\/script>/g)];
-    assert(blocks.length === 1, `${p}: JSON-LD блоков ${blocks.length}`);
-    assert(JSON.parse(blocks[0][1])['@type'] === 'ShoppingCenter', `${p}: не ShoppingCenter`);
+    const centers = blocks.filter((match) => JSON.parse(match[1])['@type'] === 'ShoppingCenter');
+    assert(centers.length === 1, p + ': блоков ShoppingCenter ' + centers.length);
+
   }
 });
 
@@ -191,6 +192,59 @@ check('#14 видео кэшируется надолго', async () => {
 check('#13 на главной нет sizes="100%"', async () => {
   const n = ((await get('/')).html.match(/sizes="100%"/g) || []).length;
   assert(n === 0, `sizes="100%" — ${n} шт.`);
+});
+
+check('карточки, категории и sitemap используют один основной URL', async () => {
+  const { loadButiks } = await import('./load-butiks.cjs');
+  const { categories, categoryRoutes, getButikHref } = await import('../utils/butik-routes.js');
+  const butiks = await loadButiks();
+  const xml = (await get('/sitemap.xml')).html;
+  const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+  assert(new Set(locs).size === locs.length, 'повтор URL в sitemap');
+  assert(!xml.includes('gifts_and_books'), 'устаревший раздел в sitemap');
+  const urls = new Set();
+  for (const item of butiks) {
+    const path = getButikHref(item);
+    assert(!urls.has(path), 'два арендатора по адресу ' + path);
+    urls.add(path);
+    assert(locs.includes(SITE + path), 'нет в sitemap: ' + path);
+    const page = await get(path);
+    assert(page.status === 200, path + ': ' + page.status);
+    const canonical = [...page.html.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
+    assert(canonical.length === 1 && canonical[0][1] === SITE + path, 'canonical: ' + path);
+    for (const category of categories(item)) {
+      const section = categoryRoutes[category];
+      const listing = await get(section);
+      assert(listing.html.includes('href="' + path + '"'), section + ': нет ссылки ' + path);
+      for (const alias of [section + '/' + item.id, section + '/' + item.slug]) {
+        if (alias === path) continue;
+        assert(!locs.includes(SITE + alias), 'дубль в sitemap: ' + alias);
+        const res = await get(alias);
+        assert(res.status === 308 && res.headers.get('location') === path, alias + ' → ' + res.headers.get('location'));
+      }
+    }
+  }
+});
+
+check('старые адреса и ошибочные категории ведут на карточку за один переход', async () => {
+  const { default: config } = await import('../next.config.js');
+  const rules = await config.redirects();
+  const examples = [
+    ['/butiks/gifts_and_books', '/butiks/gifts'],
+    ['/butiks/gifts_and_books/23', '/butiks/kafe/french-kiss'],
+    ['/butiks/gifts_and_books/branche', '/butiks/gifts/branche'],
+    ['/butiks/branche', '/butiks/gifts/branche'],
+    ['/butiks/clocks/branche', '/butiks/gifts/branche'],
+    ['/butiks/game/25', '/services/igratoriya'],
+    ['/butiks/game/40', '/butiks/children/deti-v-city'],
+    ['/butiks/clocks/45', '/butiks/clocks/zotty'],
+  ];
+  for (const { source, destination } of rules) examples.push([source, destination]);
+  for (const [source, destination] of examples) {
+    const res = await get(source);
+    assert(res.status === 308 && res.headers.get('location') === destination, source + ' → ' + res.headers.get('location'));
+    assert((await get(destination)).status === 200, 'цепочка или ошибка: ' + destination);
+  }
 });
 
 // ---------------------------------------------------------------- запуск

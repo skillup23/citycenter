@@ -1,7 +1,9 @@
+import { loadButiks } from './load-butiks.cjs';
+import { getButikHref } from '../utils/butik-routes.js';
 // Генерация public/sitemap.xml перед сборкой (npm run build → prebuild).
 // Статические страницы — по файлам pages/, бутики и сервисы — по public/data/butiks.js.
 import { execFileSync } from 'node:child_process';
-import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -9,23 +11,6 @@ const SITE = 'https://www.citycenter.ru';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const PAGES = join(ROOT, 'pages');
 const DATA = join(ROOT, 'public', 'data', 'butiks.js');
-
-// Раздел сайта → категория в данных (как в pages/butiks/*/index.js)
-const BUTIK_SECTIONS = {
-  books: 'books',
-  children: 'children',
-  clocks: 'clocks',
-  cosmetics: 'cosmetics',
-  game: 'gameCategory',
-  gifts_and_books: 'giftsAndBook',
-  glasses: 'glasses',
-  interior: 'interior',
-  kafe: 'kafeAndRestoran',
-  men_clothing: 'manClothing',
-  shoes_and_bags: 'shoesAndBags',
-  underwear: 'underwear',
-  women_clothing: 'womenClothing',
-};
 
 const IGNORED_PATHS = [
   '/butiks/women_clothing/vipavenue',
@@ -82,11 +67,7 @@ function staticPages(dir) {
   return out;
 }
 
-// butiks.js — ES-модуль без импортов; package.json без "type": "module", поэтому грузим как data: URL
-const { butiks } = await import(
-  'data:text/javascript;charset=utf-8,' +
-    encodeURIComponent(readFileSync(DATA, 'utf8'))
-);
+const butiks = await loadButiks();
 
 const dataDate = lastCommitDate(DATA);
 const urls = staticPages(PAGES).map(({ path, file }) => ({
@@ -94,15 +75,12 @@ const urls = staticPages(PAGES).map(({ path, file }) => ({
   lastmod: lastCommitDate(file),
 }));
 
-for (const [section, category] of Object.entries(BUTIK_SECTIONS)) {
-  for (const b of butiks.filter((b) => b.category.includes(category))) {
-    const slug = b.slug || b.url || b.id;
-    urls.push({ path: `/butiks/${section}/${slug}`, lastmod: dataDate });
-  }
-}
-for (const b of butiks.filter((b) => b.category.includes('services'))) {
-  const slug = b.slug || b.url || b.id;
-  urls.push({ path: `/services/${slug}`, lastmod: dataDate });
+const seen = new Set(urls.map(({ path }) => path));
+for (const item of butiks) {
+  const path = getButikHref(item);
+  if (seen.has(path)) throw new Error('Повтор адреса в sitemap: ' + path);
+  seen.add(path);
+  urls.push({ path, lastmod: dataDate });
 }
 
 urls.sort((a, b) =>
