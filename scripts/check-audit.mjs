@@ -276,6 +276,20 @@ check('Аудит №2: пилот Togas и прежний якорь', async ()
   assert((await get('/sitemap.xml')).html.includes(path + '</loc>'), 'Нет новости в карте');
 });
 
+check('Аудит №2: подписи, этажи и сохранение ручных метаданных', async () => {
+  for (const [path, name] of [
+    ['/butiks/women_clothing', 'COSMO STORE'],
+    ['/butiks/kafe', 'Don Bazilio'],
+    ['/services', 'Перекресток'],
+  ]) {
+    const { html } = await get(path);
+    assert(html.includes('>' + name + '</span>') && html.includes('этаж</span>'), path);
+  }
+  const shop = await get('/services/perekrestok');
+  assert(titleOf(shop.html).includes('круглосуточно'), 'Перекрёсток: title');
+  assert(meta(shop.html, 'name', 'description').includes('Свежие продукты'), 'Перекрёсток: description');
+});
+
 // ---------------------------------------------------------------- запуск
 
 let failed = 0;

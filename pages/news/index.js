@@ -4,8 +4,8 @@ import OneNews from '@/components/OneNews';
 import { arrayNews } from '@/public/data/news';
 
 export async function getStaticProps() {
-  const ids = new Set(arrayNews.map(item => item.id));
-  if (ids.size !== arrayNews.length) throw new Error('В новостях повторяется id');
+  const ids = arrayNews.map(item => item.id);
+  if (ids.some((id, i) => !id || ids.indexOf(id) !== i)) throw new Error('В новостях повторяется id');
   return { props: { now: Date.now() }, revalidate: 60 };
 }
 

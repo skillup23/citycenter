@@ -56,6 +56,8 @@ function Layout({ children, title, seoTitle, description, image, isHome = false 
   const path = asPath.split(/[?#]/)[0];
   const url = path === '/' ? `${SITE}/` : SITE + path;
   const imageUrl = SITE + (image || DEFAULT_IMAGE);
+  const inlineContacts = path === '/projects' || path.startsWith('/projects/') ||
+    path === '/services' || /^\/butiks\/[^/]+$/.test(path) || path.startsWith('/news/');
 
   return (
     <div className="min-h-screen flex flex-col justify-start">
@@ -92,8 +94,8 @@ function Layout({ children, title, seoTitle, description, image, isHome = false 
       <Header />
       {!isHome && <Breadcrumbs currentTitle={title} />}
       <main className="flex-auto">{children}</main>
+      <ButtonRight inline={inlineContacts} />
       <Footer />
-      <ButtonRight inline={path === '/projects' || path.startsWith('/projects/')} />
       <CookieBanner />
     </div>
   );
