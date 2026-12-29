@@ -682,6 +682,7 @@ const eventArray = [
     link: '/event_city/birthday2025',
     img: event29,
     text: 'ДЕНЬ РОЖДЕНИЯ 2025',
+    year: 2025,
     target: '',
   },
   {
@@ -717,6 +718,7 @@ const eventArray = [
     link: 'https://yanaaleksann18.wfolio.pro/disk/09-11-2024-siti-tsentr-ok-3-n77ksf',
     img: event24,
     text: 'Музыка&Балет 9.11.2024',
+    year: 2024,
     target: '_blank',
   },
   {
@@ -871,6 +873,7 @@ const eventArray = [
     link: 'https://geometria.ru/reportage/149162-1-08-trk-siti-tsentr-miss-krasnodar-2008/',
     img: event19,
     text: 'МИСС КРАСНОДАР 2008',
+    year: 2008,
     target: '_blank',
   },
   {
@@ -921,7 +924,7 @@ const logosData = [
   {
     id: 1,
     name: 'Bogner',
-    url: '/butiks/women_clothing/bogner',
+    url: '/butiks/men_clothing/bogner',
     image: '/butiks/womenClothing/Bogner/logo.png',
     alt: 'Bogner Logo',
   },

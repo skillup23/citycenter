@@ -1,8 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import React from 'react';
+import { expired, newsHref } from '@/utils/news';
 
-function OneNews({ id, img1, img2, img3, img4, img5, text, url, urltext }) {
+function OneNews({ id, img1, img2, img3, img4, img5, text, url, urltext, slug, expires, now }) {
   return (
     <div
       className="w-full flex flex-col items-start sm:flex-row gap-8 py-8 sm:py-10 flex-wrap border-b-2 scroll-mt-20"
@@ -70,10 +70,16 @@ function OneNews({ id, img1, img2, img3, img4, img5, text, url, urltext }) {
       )}
       <div className="w-full sm:w-[60%] font-classic text-base lg:text-lg xl:text-xl flex flex-col justify-between gap-12 p-4 sm:p-0">
         <div className="flex flex-col gap-4 text-center sm:text-left">
-          {text.map((item, index) => (
+          {slug && expired({ expires }, now) && <p>Акция завершена</p>}
+          {(slug ? text.slice(0, 2) : text).map((item, index) => (
             <p key={index}>{item}</p>
           ))}
 
+          {slug && (
+            <Link href={newsHref({ slug })} className="underline underline-offset-4">
+              Условия акции
+            </Link>
+          )}
           {!url ? (
             ''
           ) : (

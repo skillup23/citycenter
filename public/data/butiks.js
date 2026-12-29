@@ -21,6 +21,8 @@ export const butiks = [
     category: 'womenClothing manClothing shoesAndBags',
     url: 'cosmo-store',
     slug: 'cosmo-store',
+    seoTitle: 'COSMO STORE в Краснодаре — бутик в ТРК «Сити Центр»',
+    seoDescription: 'COSMO STORE на 2 этаже ТРК «Сити Центр». В бутике представлены Diesel, Fred Perry, C.P. Company и другие бренды. Адрес и телефон магазина.',
     name: 'COSMO STORE',
     logo: '/butiks/womenClothing/COSMO-STORE/logo.png',
     image: [
@@ -187,6 +189,7 @@ export const butiks = [
     category: 'womenClothing manClothing',
     url: 'bogner',
     slug: 'bogner',
+    primaryCategory: 'manClothing',
     name: 'Bogner',
     logo: '/butiks/womenClothing/Bogner/logo.png',
     image: [
@@ -300,6 +303,7 @@ export const butiks = [
     category: 'manClothing underwear',
     url: 'xo',
     slug: 'xo',
+    primaryCategory: 'underwear',
     name: 'X.O.',
     logo: '/butiks/menClothing/XO/logo.png',
     image: [
@@ -344,6 +348,7 @@ export const butiks = [
     category: 'underwear womenClothing',
     url: 'laperila',
     slug: 'laperila',
+    primaryCategory: 'womenClothing',
     name: 'La Perla',
     logo: '/butiks/underwear/Laperila/logo.png',
     image: [
@@ -985,6 +990,8 @@ export const butiks = [
     category: 'services',
     url: 'perekrestok',
     slug: 'perekrestok',
+    seoTitle: 'Перекрёсток в ТРК «Сити Центр», Краснодар — круглосуточно',
+    seoDescription: 'Супермаркет «Перекрёсток» на 1 этаже ТРК «Сити Центр» в Краснодаре. Свежие продукты, готовая еда и выпечка. Открыт круглосуточно, ул. Индустриальная, 2.',
     name: 'Перекресток',
     logo: '/services/Perekrestok/logo.png',
     image: [
@@ -1985,6 +1992,7 @@ export const butiks = [
     category: 'underwear womenClothing',
     url: 'marc-andre',
     slug: 'marc-andre',
+    primaryCategory: 'womenClothing',
     name: 'Marc & André',
     logo: '/butiks/womenClothing/MarcAndre/logo.png',
     image: [

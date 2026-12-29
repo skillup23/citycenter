@@ -5,7 +5,7 @@ import ImageGallery from '@/components/ImageGallery';
 function Birthday() {
   return (
     <ImageGallery
-      title={'ДЕНЬ РОЖДЕНИЯ СИТИ ЦЕНТРА'}
+      title={'ДЕНЬ РОЖДЕНИЯ СИТИ ЦЕНТРА 2025'}
       array={birthday2025}
       linkBegin={
         'https://thumb.cloud.mail.ru/weblink/thumb/xw1/3ux2/2D6L7LZY2/foto%20%28'

@@ -7,6 +7,7 @@ import ShopListMain from '@/components/ShopListMain';
 import VideoMain from '@/components/VideoMain';
 import YandexMap from '@/components/YandexMap';
 import { kinoAfisha, shopList } from '@/public/data/data';
+import { expired, newsHref } from '@/utils/news';
 import { arrayNews } from '@/public/data/news';
 import imgShowroom from '@/public/showroom_img/showroomMainResize.png';
 import imgShowroomMob from '@/public/showroom_img/showroomMainResizeMob.png';
@@ -19,7 +20,14 @@ import { MdEmail } from 'react-icons/md';
 import { RiTimeFill } from 'react-icons/ri';
 import { reachGoal } from '@/utils/metrika';
 
-export default function Home() {
+export async function getStaticProps() {
+  const now = Date.now();
+  const featured = arrayNews.filter(item => !expired(item, now)).slice(0, 4)
+    .map(item => ({ id: item.id, img1: item.img1, text: item.text.slice(0, 2), link: newsHref(item) }));
+  return { props: { featured }, revalidate: 60 };
+}
+
+export default function Home({ featured }) {
   return (
     <Layout
       title="ТРК «Сити Центр» Краснодар — бутики мировых брендов, рестораны, VIP-кинотеатр"
@@ -50,7 +58,8 @@ export default function Home() {
           <h2 className="title_main px-2 sm:px-0 mt-10">Новости и акции</h2>
           {/* <ShopListMain items={news} classItem="mt-10" /> */}
           <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 w-full gap-4">
-            {arrayNews.slice(0, 4).map(({ id, img1, text, link }) => {
+            {featured.map(item => {
+              const { id, img1, text, link } = item;
               return (
                 <Link href={link} className="block relative" key={id}>
                   <Image

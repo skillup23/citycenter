@@ -1,9 +1,13 @@
 import Layout from '@/components/Layout';
+import { tenantSeo } from '@/utils/catalog-seo';
 import Butik from '@/components/Butik';
 import { butiks } from '@/public/data/butiks';
 import { getButikHref } from '@/utils/butik-routes';
 
 export function butikPageProps({ params, resolvedUrl }) {
+  // Номер закрытого ресторана позже занял ZOTTY в другой категории.
+  if (resolvedUrl.split('?')[0] === '/butiks/kafe/45') return { notFound: true };
+
   const item = butiks.find(
     (b) => b.slug === params.slug || b.url === params.slug || String(b.id) === params.slug,
   );
@@ -20,7 +24,7 @@ export function butikPageProps({ params, resolvedUrl }) {
 
 export default function ButikPage({ butik }) {
   return (
-    <Layout title={butik.name || butik.slug}>
+    <Layout title={butik.name || butik.slug} {...tenantSeo(butik)}>
       <Butik butik={butik} />
     </Layout>
   );

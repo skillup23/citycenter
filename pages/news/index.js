@@ -2,7 +2,13 @@ import Layout from '@/components/Layout';
 import OneNews from '@/components/OneNews';
 import { arrayNews } from '@/public/data/news';
 
-function News() {
+export async function getStaticProps() {
+  const ids = new Set(arrayNews.map(item => item.id));
+  if (ids.size !== arrayNews.length) throw new Error('В новостях повторяется id');
+  return { props: { now: Date.now() }, revalidate: 60 };
+}
+
+function News({ now }) {
   return (
     <Layout
       description="Новости и акции ТРК «Сити Центр» в Краснодаре: открытия бутиков, новые коллекции, выставки и праздничные программы."
@@ -13,7 +19,7 @@ function News() {
           <h1 className="title_main mt-10 sm:mb-0">НОВОСТИ</h1>
 
           {arrayNews.map(
-            ({ id, img1, img2, img3, img4, img5, text, url, urltext }) => (
+            ({ id, img1, img2, img3, img4, img5, text, url, urltext, slug, expires }) => (
               <OneNews
                 key={id}
                 id={id}
@@ -23,6 +29,9 @@ function News() {
                 img4={img4}
                 img5={img5}
                 text={text}
+                slug={slug}
+                expires={expires}
+                now={now}
                 url={url}
                 urltext={urltext}
               />

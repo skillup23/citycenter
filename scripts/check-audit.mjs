@@ -247,6 +247,35 @@ check('старые адреса и ошибочные категории вед
   }
 });
 
+check('Аудит №2: снятые страницы не подменены другими арендаторами', async () => {
+  for (const path of ['/butiks/books', '/butiks/kafe/45']) {
+    assert((await get(path)).status === 404, path);
+  }
+  assert((await get('/butiks/clocks/45')).headers.get('location') === '/butiks/clocks/zotty', 'ZOTTY');
+});
+
+check('Аудит №2: основные категории и параметры кампании', async () => {
+  for (const [source, target] of [
+    ['women_clothing/bogner', 'men_clothing/bogner'],
+    ['men_clothing/xo', 'underwear/xo'],
+    ['underwear/laperila', 'women_clothing/laperila'],
+    ['underwear/marc-andre', 'women_clothing/marc-andre'],
+  ]) {
+    const suffix = '?utm_source=test&campaign=2';
+    const redirect = await get('/butiks/' + source + suffix);
+    assert(redirect.status === 308 && redirect.headers.get('location') === '/butiks/' + target + suffix, source);
+  }
+});
+
+check('Аудит №2: пилот Togas и прежний якорь', async () => {
+  const path = '/news/togas-december-2026';
+  const page = await get(path);
+  const feed = await get('/news');
+  assert(page.status === 200 && page.html.includes('href="/butiks/interior/togas"'), path);
+  assert(feed.html.includes('id="new2"') && feed.html.includes('href="' + path + '"'), 'Лента');
+  assert((await get('/sitemap.xml')).html.includes(path + '</loc>'), 'Нет новости в карте');
+});
+
 // ---------------------------------------------------------------- запуск
 
 let failed = 0;

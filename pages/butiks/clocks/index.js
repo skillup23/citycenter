@@ -1,3 +1,4 @@
+import { categorySeo } from '@/utils/catalog-seo';
 import React from 'react';
 import Layout from '@/components/Layout';
 import ListButiks from '@/components/ListButiks';
@@ -26,7 +27,7 @@ export const getServerSideProps = async () => {
 
 const Accessories = ({ butiks }) => {
   return (
-    <Layout title="ЮВЕЛИРНЫЕ ИЗДЕЛИЯ И ЧАСЫ">
+    <Layout title="ЮВЕЛИРНЫЕ ИЗДЕЛИЯ И ЧАСЫ" {...categorySeo('clocks', butiks)}>
       <section className="mt-10 relative overflow-hidden">
         <div className="lg:container mx-auto">
           <h1 className="title_main mt-10">ЮВЕЛИРНЫЕ ИЗДЕЛИЯ И ЧАСЫ</h1>

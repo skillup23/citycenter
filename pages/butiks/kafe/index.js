@@ -1,3 +1,4 @@
+import { categorySeo } from '@/utils/catalog-seo';
 import React from 'react';
 import Layout from '@/components/Layout';
 import ListButiks from '@/components/ListButiks';
@@ -29,7 +30,10 @@ export const getServerSideProps = async () => {
 
 const Perfumery = ({ butiks }) => {
   return (
-    <Layout title="РЕСТОРАНЫ И КАФЕ">
+    <Layout title="РЕСТОРАНЫ И КАФЕ" {...categorySeo('kafeAndRestoran', butiks, {
+      seoTitle: 'Рестораны и кафе ТРК «Сити Центр» в Краснодаре',
+      seoDescription: 'Где поесть в ТРК «Сити Центр» на Индустриальной, 2. Выберите Don Bazilio, СИТИ Кафе или French Kiss и посмотрите, на каком этаже находится заведение.',
+    })}>
       <section className="mt-10 relative overflow-hidden min-h-[60vh]">
         <div className="lg:container mx-auto">
           <h1 className="title_main mt-10">РЕСТОРАНЫ И КАФЕ</h1>

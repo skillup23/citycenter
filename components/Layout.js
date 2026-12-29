@@ -37,15 +37,20 @@ function readable(text) {
   return t === t.toUpperCase() ? t.charAt(0) + t.slice(1).toLowerCase() : t;
 }
 
-function Layout({ children, title, description, image, isHome = false }) {
+function Layout({ children, title, seoTitle, description, image, isHome = false }) {
   const { asPath } = useRouter();
 
   // Главная передаёт заголовок целиком, внутренние — «Раздел — ТРК «Сити Центр»»
   let finalTitle = `${NAME} Краснодар`;
   if (title) finalTitle = isHome ? title : `${title} — ${NAME}`;
 
+  if (seoTitle?.trim()) finalTitle = seoTitle.trim();
+
   const finalDescription =
     description ||
+    (asPath.startsWith('/cookie-policy') && 'Как ТРК «Сити Центр» использует файлы cookie и как изменить настройки браузера.') ||
+    (asPath.startsWith('/event_city/') &&
+      `Фотоотчёт «${readable(title)}». Фотографии с мероприятия в ТРК «Сити Центр» в Краснодаре на Индустриальной, 2.`) ||
     `${readable(title || NAME)} — ${NAME} в Краснодаре, ул. Индустриальная, 2. Бутики, рестораны и кинотеатр.`;
 
   const path = asPath.split(/[?#]/)[0];
