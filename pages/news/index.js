@@ -1,3 +1,4 @@
+import Projects from '@/components/Projects';
 import Layout from '@/components/Layout';
 import OneNews from '@/components/OneNews';
 import { arrayNews } from '@/public/data/news';
@@ -18,6 +19,7 @@ function News({ now }) {
         <div className="lg:container mx-auto">
           <h1 className="title_main mt-10 sm:mb-0">НОВОСТИ</h1>
 
+          <Projects preview />
           {arrayNews.map(
             ({ id, img1, img2, img3, img4, img5, text, url, urltext, slug, expires }) => (
               <OneNews

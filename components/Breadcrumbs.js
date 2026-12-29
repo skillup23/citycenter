@@ -8,6 +8,7 @@ const SITE = 'https://www.citycenter.ru';
 
 // Словарь статических разделов верхнего уровня
 const STATIC_ROUTES = {
+  projects: { label: 'Спецпроекты', href: '/projects' },
   butiks: { label: 'Бутики', href: '/#butiki' },
   contacts: { label: 'Контакты', href: '/contacts' },
   'cookie-policy': {
