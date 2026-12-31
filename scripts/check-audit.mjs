@@ -292,6 +292,32 @@ check('Аудит №2: подписи, этажи и сохранение ру�
 
 // ---------------------------------------------------------------- запуск
 
+check('Переключатель событий и спецпроектов выделяет текущую страницу', async () => {
+  for (const path of ['/event_city', '/projects']) {
+    const { html, status } = await get(path);
+    const nav = html.match(/<nav aria-label="События и спецпроекты"[^]*?<\/nav>/)?.[0] || '';
+    const links = nav.match(/<a [^>]+>/g) || [];
+    assert(status === 200 && links.length === 2, path);
+    assert(links[0].includes('href="/event_city"') && links[1].includes('href="/projects"'), path);
+    const current = links.filter(a => a.includes('aria-current="page"'));
+    assert(current.length === 1 && current[0].includes('href="' + path + '"'), path);
+  }
+});
+
+check('Шапка без нового пункта, в мобильном меню и подвале ссылка после событий', async () => {
+  const { html } = await get('/');
+  const header = html.match(/<header[^]*?<\/header>/)?.[0] || '';
+  const desktop = header.match(/<nav[^]*?<\/nav>/)?.[0] || '';
+  const footer = html.match(/<footer[^]*?<\/footer>/)?.[0] || '';
+  assert(desktop.includes('href="/services"') && !desktop.includes('href="/projects"'), 'Шапка');
+  for (const part of [header.replace(desktop, ''), footer]) {
+    const paths = [...part.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+    const n = paths.indexOf('/projects');
+    assert(n > 0 && paths[n-1] === '/event_city' && paths[n+1] === '/showroom' &&
+      n === paths.lastIndexOf('/projects') && paths.includes('/documents'), 'Порядок ссылок');
+  }
+});
+
 let failed = 0;
 for (const { name, fn } of results) {
   try {

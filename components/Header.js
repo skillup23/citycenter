@@ -1,4 +1,4 @@
-import { menu } from '@/public/data/data';
+import { menu, fullMenu } from '@/public/data/data';
 import logoKinext from '@/public/site_img/Kinext2026.png';
 import logo from '@/public/site_img/logo-nav.png';
 import logoBlack from '@/public/site_img/logoBlackMob.png';
@@ -149,7 +149,7 @@ function Header() {
             isMenuOpen ? 'block lg:hidden' : 'hidden'
           } fixed top-0 left-0 h-full text-black w-full bg-black/[.9] z-50`}
         >
-          <div className="fixed top-0 left-0 p-3 sm:p-5 flex flex-col h-full bg-white w-4/5 animate-showmenu">
+          <div className="fixed top-0 left-0 p-3 sm:p-5 flex flex-col h-full overflow-y-auto overscroll-contain bg-white w-4/5 animate-showmenu">
             <div className="flex justify-between items-center pb-4">
               <GrFormClose
                 onClick={() => visibleMenu()}
@@ -177,7 +177,7 @@ function Header() {
                 </Link>
               </ul>
             </div>
-            {menu.map(({ id, name, link }) => {
+            {fullMenu.map(({ id, name, link }) => {
               return (
                 <Link
                   key={id}

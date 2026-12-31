@@ -1,4 +1,4 @@
-import { menu, politicaPDF } from '@/public/data/data';
+import { fullMenu, politicaPDF } from '@/public/data/data';
 import logoBlack from '@/public/site_img/logoBlack.png';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -54,7 +54,7 @@ function Footer() {
 
           {/* Колонка 2: Разделы сайта (5 колонок) */}
           <div className="lg:col-span-5 grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-3 content-start">
-            {menu.slice(0, 12).map(({ id, name, link }) => (
+            {fullMenu.map(({ id, name, link }) => (
               <Link
                 key={id}
                 href={link}

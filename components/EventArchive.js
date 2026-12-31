@@ -5,6 +5,7 @@ import { eventArray } from '@/public/data/data';
 import eventText from '@/public/event_city/смотреть-фотоотчет.png';
 import Image from 'next/image';
 import Link from 'next/link';
+import SectionLinks from '@/components/SectionLinks';
 
 // Включить только после согласования дат и состава архива.
 export const archiveEnabled = process.env.NEXT_PUBLIC_EVENT_ARCHIVE === '1';
@@ -31,8 +32,9 @@ function EventCity({ page = 1 }) {
       <section className="mt-10">
         <div className="lg:container mx-auto">
           <h1 className="title_main mt-10">{title}</h1>
+          <SectionLinks current="/event_city" />
 
-          <div className="flex mt-2 sm:mt-14 flex-wrap gap-y-6 sm:gap-y-14">
+          <div className="flex mt-2 flex-wrap gap-y-6 sm:gap-y-14">
             {items.map((item, index) => (
               <Fragment key={item.id}>
                 {archiveEnabled && (!index || item.year !== items[index - 1].year) && (

@@ -1,0 +1,22 @@
+.links {
+  display: inline-flex;
+  margin: 20px 0 24px;
+  padding: 3px;
+  border: 1px solid currentColor;
+  border-radius: 30px;
+  font: 500 clamp(14px, 2vw, 17px)/1.2 Arial, sans-serif;
+}
+.links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 clamp(12px, 3vw, 25px);
+  border-radius: 26px;
+}
+.links a[aria-current] {
+  color: #281c19;
+  background: #fff5e7;
+  font-weight: bold;
+}
+.links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.links a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }

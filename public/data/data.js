@@ -981,7 +981,12 @@ const logosData = [
 
 const politicaPDF = '/docs/Политика перс данных 2026.pdf';
 
+// Полное меню используется в мобильной панели и подвале. В шапке своя раскладка.
+const projectsLink = { id: 'projects', name: 'Спецпроекты', link: '/projects' };
+const fullMenu = menu.flatMap(item => item.link === '/event_city' ? [item, projectsLink] : [item]);
+
 export {
+  fullMenu,
   birthday,
   birthday2025,
   champion,
