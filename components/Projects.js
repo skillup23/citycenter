@@ -15,7 +15,7 @@ const projects = [afterSix];
 
 export default function Projects({ preview = false }) {
   return (
-    <div className={styles.wrap}>
+    <div className={preview ? styles.wrap : styles.list}>
       {preview && <Link className={styles.all} href="/projects">Спецпроекты Сити Центра ↗</Link>}
       {(preview ? projects.slice(0, 1) : projects).map(project => (
         <Link key={project.href} href={project.href} className={styles.cover}>
@@ -24,7 +24,7 @@ export default function Projects({ preview = false }) {
           </div>
           <div className={styles.copy}>
             <h2>{project.title}</h2>
-            <p>{project.summary}</p>
+            <p className={preview ? undefined : 'font-classic text-base lg:text-lg xl:text-xl'}>{project.summary}</p>
             <span className={styles.action}>Читать выпуск →</span>
           </div>
         </Link>

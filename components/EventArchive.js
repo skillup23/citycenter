@@ -29,11 +29,9 @@ function EventCity({ page = 1 }) {
     <Layout
       description={page > 1 ? `Фотоотчёты ТРК «Сити Центр» в Краснодаре, страница ${page}. Мероприятия и встречи в комплексе.` : "События и мероприятия ТРК «Сити Центр» в Краснодаре: выставки, показы мод, концерты, детские праздники и дни рождения комплекса."}
       title={title}>
-      <section className="mt-10">
+      <section>
+        <SectionLinks current="/event_city" title={title} />
         <div className="lg:container mx-auto">
-          <h1 className="title_main mt-10">{title}</h1>
-          <SectionLinks current="/event_city" />
-
           <div className="flex mt-2 flex-wrap gap-y-6 sm:gap-y-14">
             {items.map((item, index) => (
               <Fragment key={item.id}>
@@ -52,7 +50,7 @@ function EventCity({ page = 1 }) {
                     target={item.target}
                   />}
 
-                  <h4 className="max-w-[432px] text-center text-3xl md:text-4xl mt-3 sm:mt-6 overflow-hidden whitespace-nowrap text-ellipsis">
+                  <h4 className="w-full max-w-[432px] text-center text-3xl md:text-4xl mt-3 sm:mt-6 overflow-hidden whitespace-nowrap text-ellipsis">
                     {item.text}
                   </h4>
                   <Link href={reportUrl(item.link)} target={item.target}>

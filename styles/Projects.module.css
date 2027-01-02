@@ -1,4 +1,4 @@
-.wrap,.intro,.story {
+.wrap,.story {
   width: min(94%, 1260px);
   margin: 3rem auto;
   font: 18px/1.55 Arial, sans-serif;
@@ -15,13 +15,17 @@
 .photo img { transition: transform .45s; }
 a.cover:hover img { transform: scale(1.035); }
 .copy { padding: clamp(24px, 4vw, 68px); }
-.copy h1,.copy h2,.step h2,.intro h1 {
+.copy h1,.wrap .copy h2,.step h2 {
   font: normal clamp(38px, 4.5vw, 70px)/1.07 Georgia, serif;
   letter-spacing: -.035em;
   margin-bottom: 20px;
   text-wrap: balance;
 }
-.intro p,.lead { max-width: 760px; }
+.lead { max-width: 760px; }
+.list .cover { background: transparent; color: white; }
+.list .copy { padding: clamp(24px, 4vw, 64px); }
+.list .copy h2 { font-size: clamp(36px, 4vw, 64px); line-height: 1.1; margin-bottom: 16px; }
+.list .action { font-size: 24px; line-height: 1.2; }
 .label,.all,.links {
   display: block;
   font-size: 13px;
@@ -48,10 +52,11 @@ a.cover:hover img { transform: scale(1.035); }
 .step a:hover,.lead a:hover { color: #ad3040; }
 .links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
 @media (max-width: 720px) {
-  .wrap,.story,.intro { margin: 24px auto; font-size: 16px; }
+  .wrap,.story { margin: 24px auto; font-size: 16px; }
+  .list .copy { padding: 20px 0; }
   .cover,.step { grid-template-columns: 1fr; gap: 0; }
   .photo { min-height: 0; aspect-ratio: 16 / 10; }
-  .copy h1,.intro h1 { font-size: clamp(29px, 8.6vw, 42px); }
+  .copy h1 { font-size: clamp(29px, 8.6vw, 42px); }
   .step,.lead,.links { padding: 32px 0; }
   .step img { margin-top: 24px; }
   .step:nth-of-type(even) img { order: 0; }
